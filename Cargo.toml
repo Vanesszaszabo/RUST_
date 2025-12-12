@@ -1,0 +1,14 @@
+# Cargo.toml
+
+[package]
+name = "blackjack_slint"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+slint = "1.6"  # Slint GUI könyvtár
+rand = "0.8"   # Kártyakeveréshez
+# std::cell::RefCell-hez és std::rc::Rc-hez nincs külön dependencia
+
+[build-dependencies]
+slint-build = "1.6" # Slint UI fájl fordításához szükséges

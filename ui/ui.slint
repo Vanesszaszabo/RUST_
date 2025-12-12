@@ -1,0 +1,58 @@
+// Minimal, consistent Slint UI for Blackjack
+
+import { Button } from "std-widgets.slint";
+
+// Simple Card display component
+component CardDisplay inherits Rectangle {
+    in property <string> rank;
+    width: 60px;
+    height: 80px;
+    background: white;
+
+    Text { 
+        text: rank; 
+        font-size: 18px; 
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component MainWindow inherits Window {
+    title: "Blackjack (Slint)";
+    width: 600px;
+    height: 450px;
+
+    in property <string> game-status: "Press 'New Game' to start.";
+    in property <[string]> player-cards: [];
+    in property <[string]> dealer-cards: [];
+    in property <string> player-value: "0";
+    in property <string> dealer-value: "?";
+    in property <bool> game-is-running: false;
+
+    callback new-game-clicked();
+    callback hit-clicked();
+    callback stand-clicked();
+
+    VerticalLayout {
+        spacing: 10px;
+        padding: 10px;
+
+        Text { text: game-status; font-size: 18px; }
+
+        // Dealer
+        Text { text: "Dealer's Hand: " + dealer-value; }
+        HorizontalLayout { Text { text: "(dealer cards)"; } }
+
+        // Player
+        Text { text: "Your Hand: " + player-value; }
+        HorizontalLayout { Text { text: "(player cards)"; } }
+
+        // Buttons
+        HorizontalLayout {
+            spacing: 8px;
+            Button { text: "Hit"; enabled: game-is-running; clicked => { hit-clicked(); } }
+            Button { text: "Stand"; enabled: game-is-running; clicked => { stand-clicked(); } }
+            Button { text: "New Game"; clicked => { new-game-clicked(); } }
+        }
+    }
+}
